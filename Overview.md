@@ -13,7 +13,7 @@ PING :tmi.twitch.tv
 
 ## Event handling
 
-`libtwirc` will connect to the Twitch chat for you and allow you to send messages to and receive messages from the chat server. Incoming messages will be pre-processed into pieces that are easy to parse. You will have to write event handler functions that take care of the incoming communication. 
+`libtwirc` will connect to the Twitch chat for you and allow you to send messages to and receive messages from the chat server. Incoming messages will be parsed into events that are easy to process. You will have to write event handler functions that take care of the incoming events. 
 
 See section [events](Events).
 
