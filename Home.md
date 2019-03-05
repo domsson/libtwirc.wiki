@@ -2,6 +2,5 @@
 
 - [Overview](Overview)
 - [Simple Example](Example)
-- [Events](Events)
-- [Callback Reference](Callbacks)
+- [Events Reference](Events)
 - [Command Reference](Commands)
