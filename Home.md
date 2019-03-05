@@ -1,6 +1,7 @@
 # `libtwirc` Wiki
 
-- [Overview](overview)
-- [Simple Example](example)
-- [Events](events)
-- [Commands](commands)
+- [Overview](Overview)
+- [Simple Example](Example)
+- [Events](Events)
+- [Callback Reference](Callbacks)
+- [Command Reference](Commands)
