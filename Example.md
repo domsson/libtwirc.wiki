@@ -1,6 +1,6 @@
 # Example code
 
-For some actual example code that uses `libtwirc`, check out [`twircclient`](https://github.com/domsson/twircclient). Alternatively, here is the rough outline of what you'll have to do to get a connection going.
+For some actual example code that uses `libtwirc`, check out [`twircclient`](https://github.com/domsson/twircclient). Alternatively, here is the rough outline of what you'll have to do to get a connection up.
 
 ## Include the header and link to the library
 
@@ -14,7 +14,7 @@ To compile your code, you will also have to link to `libtwirc`. To do that, add 
 
 ## Initialize `libtwirc`
 
-To get going, you need an instance of a `twirc_state_t`. That's a struct that holds all the important information regarding your IRC connection and will have to be handed to every relevant function from this point on. To get this struct, use `twirc_init()`:
+First, you need an instance of a `twirc_state_t`. That's a struct that holds all the important information regarding your IRC connection and will have to be handed to every relevant function from this point on. To get this struct, use `twirc_init()`:
 
 ```
 twirc_state_t *s = twirc_init();
