@@ -13,9 +13,13 @@ PING :tmi.twitch.tv
 
 ## Event handling
 
-`libtwirc` will connect to the Twitch chat for you and allow you to send messages to and receive messages from the chat server. Incoming messages will be pre-processed into pieces that are easy to parse. You will have to write event handler functions that take care of the incoming communication. See section [events](Events)
+`libtwirc` will connect to the Twitch chat for you and allow you to send messages to and receive messages from the chat server. Incoming messages will be pre-processed into pieces that are easy to parse. You will have to write event handler functions that take care of the incoming communication. 
+
+See section [events](Events).
 
 ## IRC commands
 
-To carry out actions in chat, like joining channels (streams), sending messages to the chat or sending whispers to users, you can use the many provided command functions in `libtwirc`. See section [commands](Commands)
+To carry out actions in chat, like joining channels (streams), sending messages to the chat or sending whispers to users, you can use the many provided command functions in `libtwirc`. 
+
+See section [commands](Commands).
 
