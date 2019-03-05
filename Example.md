@@ -90,6 +90,7 @@ void handle_join(twirc_state_t *s, twirc_event_t *evt)
         twirc_cmd_privmsg(s, "#domsson", "Hello world!");
     }
 }
+```
 
 ## Next steps
 
