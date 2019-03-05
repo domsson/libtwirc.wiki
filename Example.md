@@ -91,6 +91,6 @@ void handle_join(twirc_state_t *s, twirc_event_t *evt)
     }
 }
 
-## Event reference
+## Next steps
 
-See the [callback reference](Callbacks) for a reference of all events that can be dispatched by `libtwirc`.
+See the [callback reference](Callbacks) for a reference of all events that can be dispatched by `libtwirc`. See the [command reference](Commands) for all commands you can send via `libtwirc`.
