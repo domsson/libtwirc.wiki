@@ -55,7 +55,7 @@ This will return 0 if the connection was established successfully, -1 on error.
 
 ## Wait for and process events
 
-Now you are ready to run an endless loop that waits for IRC messages, then dispatches events to your event handlers once a message came in. The simplest way to achieve this is to use the `twirc_loop()` function. This is all it takes:
+Now you are ready to run an endless loop that waits for IRC messages, then dispatches events to your event handlers once a message comes in. The simplest way to achieve this is to use the `twirc_loop()` function. This is all it takes:
 
 ```
 twirc_loop(s);
