@@ -1,4 +1,4 @@
-# Overview
+# Twitch IRC chat
 
 Twitch chat is based upon the IRC protocol, but doesn't implement all of it's features. In turn, Twitch added some commands that are not present on regular IRC servers. If you have some experience with IRC, interacting with Twitch IRC and using `libtwirc` should be pretty easy. If you have no experience, you should still get the hang of it rather quickly, as IRC is a straight-forward protocol.
 
