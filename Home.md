@@ -1,6 +1,6 @@
 # `libtwirc` Wiki
 
-Overview
-Simple Example
-Events
-Commands
+[Overview](overview)
+[Simple Example](example)
+[Events](events)
+[Commands](commands)
