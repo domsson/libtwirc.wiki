@@ -18,4 +18,4 @@ cp ./lib/libtwirc.so /usr/lib/x86_64-linux-gnu/
 ldconfig -v -n /usr/lib
 ```
 
-Once you've done this, you are all set! Let's check out a [simple example](Example) for how to use `libtwirc` next.
+Once you've done this, you are all set! Let's check out some [example code](Example) for `libtwirc` next.
