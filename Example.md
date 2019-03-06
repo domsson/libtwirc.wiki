@@ -94,4 +94,6 @@ void handle_join(twirc_state_t *s, twirc_event_t *evt)
 
 ## Next steps
 
-See the [event reference](Events) for a reference of all events that can be dispatched by `libtwirc`. See the [command reference](Commands) for all commands you can send via `libtwirc`.
+- Check the [event reference](Events) for a list of all events in `libtwirc`
+- Check the [command reference](Commands) for all commands you can send via `libtwirc`
+- Check out [`twircclient`](https://github.com/domsson/twircclient) for two working examples using `libtwirc`
