@@ -22,7 +22,7 @@ Number of parameters in `params`.
 The index of the trailing (last) parameter in `params`.
 
 - **`twirc_tag_t **tags`**  
-An array of `twirc_tag_t` structs, where every struct contains the members `key` and `value`. Each struct contains one tag from the IRC message as described in the IRCv3 spec. Will be `NULL` if the message did not contain any tags.
+An array of `twirc_tag_t` structs, where every struct contains the members `key` and `value`. The array contains one struct for each tag in the IRC message. `tags` Will be `NULL` if the message did not contain any tags.
 
 - **`size_t num_tags`**  
 Number of elements in `tags`.
@@ -46,7 +46,7 @@ In case of a CTCP message, which is a special type of IRC message, this will con
 
 ### `twirc_callback connect`
 
-Will be fired once the connection to the server has been established. This is the only event for which the `twirc_event_t *` will actually be `NULL`. You most likely don't need to handle this, it makes more sense to handle the `welcome` and/or `globaluserstate` events.
+Will be fired once the connection to the server has been established. For this event, the `twirc_event_t *evt` argument will actually be `NULL`. You most likely don't need to handle this, it makes more sense to handle the `welcome` and/or `globaluserstate` events.
 
 ### `twirc_callback welcome`
 
@@ -54,7 +54,7 @@ We received the welcome message (command "001") from the server, which means we 
 
 ### `twirc_callback globaluserstate`
 
-Similar to `welcome`, as it also indicated successful login, but this carries additional information in the tags, for example your Twitch user ID.
+Similar to `welcome`, as it also indicates successful login, but this carries additional information: the tags from this event will contain details on your account, for example your `display-name` and `user-id`.
 
 ### `twirc_callback capack`
 
@@ -62,15 +62,15 @@ Twitch confirmed capabilities that we have requested. The request is being done 
 
 ### `twirc_callback ping`
 
-The Twitch server will send you a PING every now and then. You have to react to this with an appropriate PONG, otherwise you will be disconnected. Fortunately for you, `libtwirc` does this automatically for you, so you don't need to handle this event unless you want to know about pings for some other reason.
+The Twitch server will send you a PING every now and then. You have to react to this with an appropriate PONG, otherwise you will be disconnected. Fortunately for you, `libtwirc` does this automatically, so you don't need to handle this event unless you want to know about pings for some other reason.
 
 ### `twirc_callback join`
 
-A user has joined a channel we're in. Notice, however, that these events will be sent in batches and you will usually receive one for every user in a channel that you have just joined. This is not a reliable way to detect users actually coming into a stream. You should probably only use this to detect your own joining of channels.
+A user has joined a channel we're in. Notice, however, that these events will be sent in batches and you will usually receive one for every user in a channel that you have just joined. This is not a reliable way to detect users actually coming into a stream. You should probably only use this to detect your own joining of channels. `evt->origin` will contain the name of the user who joined, `evt->channel` contains the channel in which the join occurred.
 
 ### `twirc_callback part`
 
-A user has left a channel we're in. Equally unreliable as `join`, I don't recommend doing anything with this.
+A user has left a channel we're in. Equally unreliable as `join`, I don't recommend doing anything with this. Again, `evt->origin` and `evt->channel` will contain the affected user and channel.
 
 ### `twirc_callback mode`
 
@@ -78,19 +78,19 @@ User in a channel we're in gained/lost mod status. Also comes in batches. Someti
 
 ### `twirc_callback names`
 
-When you join a channel, you will receive a list of users in the channel - unless there are too many users in the channel, in which case you will only receive a list of the moderators in the channel. This is the event that catches this list. Note, however, that the list can come in multiple separate messages.
+When you join a channel, you will receive a list of users in the channel - unless there are too many users in the channel, in which case you will only receive a list of the moderators. This is the event that catches this list. Note, however, that the list can - and usually does - come in multiple separate messages.
 
 ### `twirc_callback privmsg`
 
-A user in a channel we're in has sent a message to the channel. In other words, a chat message. You probably want to handle this.
+A user in a channel we're in has sent a message to the channel. In other words, a chat message. You probably want to handle this. `evt->origin` is the name of the user who sent the message, `evt->channel` is the channel to which the message was sent, `evt->message` will contain the actual chat message.
 
 ### `twirc_callback whisper`
 
-We have received a whisper (private message).
+We have received a whisper (private message). `evt->origin` will contain the username of the sender.
 
 ### `twirc_callback action`
 
-A user used the `/me` command in a channel we're in.
+A user used the `/me` command in a channel we're in. Similar to `privmsg`, so `evt->origin`, `evt->channel` and `evt->message` will be filled with the relevant information.
 
 ### `twirc_callback notice`
 
@@ -98,44 +98,44 @@ Notices from the server. There is a whole host of possible notices. I recommend 
 
 ### `twirc_callback roomstate`
 
-Channel setting changed OR join
+You should receive this when you join a channel (room), but also when something about the channel changes. A change could be a channel setting, for example when follower only mode is activated, but sometimes this is also being sent when a user joins a channel. According to my testing, it does not always trigger on joins though.
 
 ### `twirc_callback usernotice`
 
-Sub, resub, giftsub, raid, ritual
+This event is triggered when a user subs, resubs, gifts a sub, when a raid is incoming or when a "ritual" occurs. For this event, the `evt->channel` member *should* contain the affected channel, `evt->message` might contain an optional message. Do check both of these for `NULL` before using them, though.
 
 ### `twirc_callback userstate`
 
-User joins or chats in channel (?)
+According to the Twitch documentation, this event occurs when a user joins a channel or sends a message in a channel. Your mileage may vary. Let me know if you figure this one out properly. :-)
 
 ### `twirc_callback clearchat`
 
-Chat history purged or user banned
+This event can mean two things, either a user has been banned in a channel and all of their messages have hence been deleted, or someone used the `/clear` command to completely delete the chat history. `evt->channel` should contain the affected channel.
 
 ### `twirc_callback clearmsg`
 
-A chat message has been removed
+A single chat message has been removed in a channel. `evt->channel` should contain the affected channel, `evt->message` should hold the deleted message. Additionally, the `target-msg-id` tag should be present and contain the UUID of the deleted message.
 
 ### `twirc_callback hosttarget`
 
-Channel starts or stops host mode
+You'll see this when a channel starts or stops host mode, in other words when a channel you are in starts hosting another channel or stops hosting and goes back to normal operation. `evt->channel` contains the channel that hosts, `evt->target` should contain the user who is being hosted or `NULL` for when a host has ended.
 
 ### `twirc_callback reconnect`
 
-Server is going for a restart soon
+This means the server is announcing that it will go for a restart soon. If you want to handle this, I recommend setting a flag in your program, so that when you disconnect shortly after, you know that you can reconnect a little while later, as the disconnect was expected.
 
 ### `twirc_callback disconnect`
 
-Connection interrupted. The event struct will be NULL for this event!
+The connection to the server was interrupted. The `evt` will be `NULL` for this event!
 
 ### `twirc_callback invalidcmd`
 
-Server doesn't recognize a command you've sent earlier.
+The server did not recognize a command you've sent it earlier. `evt->params[1]` should contain the invalid command, but check `evt->num_params` for whether there really are at least 2 parameters before trying to access it.
 
 ### `twirc_callback other`
 
-Everything else.
+Should Twitch introduce some new kind of message/event that is unknown to `libtwirc`, it will come through here.
 
 ### `twirc_callback outbound`
 
-Messages we send TO the server
+This is fired for every messages that we send to the server. For this event, _only_ `evt->raw` will be set! This is mainly for debugging. If people find this generally useful, I might extend this so that the other event struct members are also set. Let me know what you think.
