@@ -1,57 +1,45 @@
-# `twirc_events_t`
+# `twirc_events_t *evt`
 
 The event struct will be handed into your event handler functions for almost all events. Only for the `connect` and `disconnect` events will this be `NULL`. When given, it contains all the information about the received message. It provides the raw message, the individual parts of the message, as well as some convenience members that give direct access to often required pieces of information. The event struct contains the following members:
 
-### `char *raw`
-
+- **`char *raw`**  
 Contains the raw IRC message as received from the server. Great for debugging.
 
-### `char *prefix`
+- **`char *prefix`**  
+The prefix part of the IRC message as defined in the IRC RFC. This is usually either `tmi.twitch.tv` or a string like `domsson!domsson@domsson.tmi.twitch.tv`, where `domsson` is the username of the user who caused the event. If the 
+message did not contain a prefix, this will be `NULL`.
 
-The prefix part of the IRC message as defined in the IRC RFC. This is usually either `tmi.twitch.tv` or a string like `domsson!domsson@domsson.tmi.twitch.tv`, where `domsson` is the username of the user who caused the event. If the message did not contain a prefix, this will be `NULL`.
-
-### `char *command`
-
+- **`char *command`**  
 The command part of the IRC message as defined in the IRC RFC. This is mostly `PRIVMSG` or `NOTICE`, but can be a lot of other things, some of them specific to Twitch IRC.
 
-### `char **params`
-
+- **`char **params`**  
 Array of strings, where each string is a parameter of the IRC message as defined in the IRC RFC. The parameters usually contain the channel and actual chat message, but it always depends on the type of event. If the message did not contain any parameter, this will be `NULL`.
 
-### `size_t num_params`
-
+- **`size_t num_params`**  
 Number of parameters in `params`.
 
-### `int trailing`
-
+- **`int trailing`**  
 The index of the trailing (last) parameter in `params`.
 
-### `twirc_tag_t **tags`
-
+- **`twirc_tag_t **tags`**  
 An array of `twirc_tag_t` structs, where every struct contains the members `key` and `value`. Each struct contains one tag from the IRC message as described in the IRCv3 spec. Will be `NULL` if the message did not contain any tags.
 
-### `size_t num_tags`
-
+- **`size_t num_tags`**  
 Number of elements in `tags`.
 
-### `char *origin`
-
+- **`char *origin`**  
 If the `prefix` represented a username, this is the cleaned version of it that can be used as argument for other functions. If the `prefix` did not contain a username, this will be `NULL`.
 
-### `char *channel`
-
+- **`char *channel`**  
 If the parameters contained a channel, it will be provided in `channel`, otherwise this will be `NULL`.                     
 
-### `char *target` 
-
+- **`char *target`**  
 If a message had a target user, for example the target of a ban, timeout, host or raid, it will be provided in `target`. Otherwise, this will be `NULL`.
 
-### `char *message`
-
+- **`char *message`**  
 If the IRC message contained an actual text message, which is always the case for regular chat messages in a channel, it can be accessed through this member. Otherwise this will be `NULL`.
 
-### `char *ctcp`
-
+- **`char *ctcp`** 
 In case of a CTCP message, which is a special type of IRC message, this will contain the CTCP command. Otherwise `NULL`.
 
 # Callbacks
