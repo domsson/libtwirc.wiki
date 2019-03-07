@@ -47,5 +47,5 @@ The connection was closed by the Twitch server.
 - **`TWIRC_ERR_CONN_HANGUP`**  
 The connection was closed unexpectedly.
 
-- `TWIRC_ERR_CONN_SOCKET`  
+- **`TWIRC_ERR_CONN_SOCKET`**  
 The connection was lost due to a socket error.
