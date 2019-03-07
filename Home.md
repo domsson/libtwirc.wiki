@@ -6,3 +6,5 @@
 - [Events Reference](Events)
 - [Command Reference](Commands)
 - [Tags](Tags)
+- [Login Details](Login)
+- [Error handling](Errors)
