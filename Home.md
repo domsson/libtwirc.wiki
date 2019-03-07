@@ -5,3 +5,4 @@
 - [Simple Example](Example)
 - [Events Reference](Events)
 - [Command Reference](Commands)
+- [Tags](Tags)
