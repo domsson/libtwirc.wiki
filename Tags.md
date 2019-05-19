@@ -27,5 +27,5 @@ void handle_whisper(twirc_state_t *s, twirc_event_t *evt)
 The signature of the method is as follows:
 
 ````
-twirc_tag_t *twirc_tag_by_key(twirc_tag_t **tags, const char *key);
+twirc_tag_t *twirc_get_tag_by_key(twirc_tag_t **tags, const char *key);
 ````
