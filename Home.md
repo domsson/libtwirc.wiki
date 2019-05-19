@@ -3,6 +3,7 @@
 - [Overview](Overview)
 - [Installation](Install)
 - [Simple Example](Example)
+- [Connecting](Connecting)
 - [Events Reference](Events)
 - [Command Reference](Commands)
 - [Tags](Tags)
