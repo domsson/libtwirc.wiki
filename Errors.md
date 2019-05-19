@@ -1,13 +1,13 @@
 # Introduction
 
-`libtwirc` will keep track of some possible errors. Once `twirc_tick()` or `twirc_loop()` return and indicate an error, you can check the code of last error that has occurred using `twirc_last_error()`.
+`libtwirc` will keep track of some possible errors. Once `twirc_tick()` or `twirc_loop()` return and indicate an error, you can check the code of last error that has occurred using `twirc_get_last_error()`.
 
-## `twirc_last_error()`
+## `twirc_get_last_error()`
 
 The signature of this function is as follows:
 
 ```
-int twirc_last_error(const twirc_state_t *s);
+int twirc_get_last_error(const twirc_state_t *s);
 ```
 
 It will return 0 if no error has occurred so far, otherwise the error code of the last error we ran into.
