@@ -20,3 +20,9 @@ If you use this approach, your username will be `justinfan<random_number>`, wher
 
 Note that when connecting anonymously, no `globaluserstate` event will fire. Instead, keep an eye on the `welcome` event in order to know when it is safe to join channels.
 
+## Host and Port
+
+At the time of writing, the following should work:
+
+- Host: `irc.chat.twitch.tv`
+- Port: `6667` 
