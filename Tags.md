@@ -6,7 +6,7 @@ Tags are an optional part of an IRC message. If present, they are the first part
 @badges=;color=#DAA520;display-name=domsson;emotes=;message-id=2;thread-id=1234_5678;turbo=0;user-id=123456;user-type= :domsson!domsson@domsson.tmi.twitch.tv WHISPER kaulmate :hey kaul!
 ```
 
-If a message contains tags, these will be handed to your callback function as the `char **tags` member within the `twirc_event_t *evt` struct, where `twirc_event_t` has two members, `key` and `value`. The `value` will be `NULL` if the tag did not have a value, as for example the `badges` tag in the example message above.
+If a message contains tags, these will be handed to your callback function as the `char **tags` member within the `twirc_event_t *evt` struct, where `twirc_event_t` has two members, `key` and `value`. The `value` will point to an empty string if the tag did not have a value, as for example the `badges` tag in the example message above.
 
 ## Getting tags
 
