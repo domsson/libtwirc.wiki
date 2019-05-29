@@ -53,7 +53,7 @@ twirc_connect("irc.chat.twitch.tv", "6667", NICK, TOKEN);
 
 This will return 0 if the connection was established successfully, -1 on error.
 
-*) Actually, I lied - you don't _need_ one. You can [connect anonymously](https://github.com/domsson/libtwirc/wiki/Connecting#anonymous-connection) instead, but you will be very limited in what you can do.
+*) <sub>Actually, I lied - you don't _need_ one. You can [connect anonymously](https://github.com/domsson/libtwirc/wiki/Connecting#anonymous-connection) instead, but you will be very limited in what you can do.</sub>
 
 ## Wait for and process events
 
