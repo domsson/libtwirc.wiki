@@ -1,4 +1,4 @@
-The [Twitch IRC docs](https://dev.twitch.tv/docs/irc/) are pretty comprehensive. However, some details are undocumented (at the time of writing). This page contains some of these undocumented details and features. It can be seen as a supplement to the official docs.
+The [Twitch IRC docs](https://dev.twitch.tv/docs/irc/guide/) are pretty comprehensive. However, some details are undocumented (at the time of writing). This page contains some of these undocumented details and features. It can be seen as a supplement to the official docs.
 
 ## Message length limit
 
