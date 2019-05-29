@@ -23,3 +23,9 @@ While most tutorials and guides are based around a Twitch account with an OAuth 
 # IPv6 support
 
 According to my tests and the [statement of Twitch Dev Forum user george](https://www.reddit.com/r/Twitch/comments/32w5b2/username_requirements/), Twitch IRC does _not_ currently support connections via IPv6.
+
+# Channel for non-channel specific commands
+
+Some commands, like `/w` (whisper) and `/color` require you to specify a target channel, although they clearly are not channel-specific. The question is then: what channel do we use for such commands? Mostly, you will find people suggesting to use the `#jtv` channel (short for JustinTV, which was before TwitchTV).
+
+However, there is a better solution as [pointed out by BarryCarlyon](https://discuss.dev.twitch.tv/t/w-color-and-the-purpose-of-jtv/20367): just use the channel of your bot/account. For example, if the account name you use to connect to Twitch IRC is `peter123`, use `#peter123` as channel for those commands.
