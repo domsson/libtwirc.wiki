@@ -20,3 +20,6 @@ While most tutorials and guides are based around a Twitch account with an OAuth 
     PASS <random_string>
     NICK justinfan<random_number>
 
+# IPv6 support
+
+According to my tests and the [statement of Twitch Dev Forum user george](https://www.reddit.com/r/Twitch/comments/32w5b2/username_requirements/), Twitch IRC does _not_ currently support connections via IPv6.
