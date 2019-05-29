@@ -45,13 +45,15 @@ This let's `libtwirc` know that it should call your `handle_all()` function for 
 
 ## Connect to Twitch
 
-In order to connect to Twitch chat, you need a valid Twitch account (this can be your primary account, but you can also create another account that you want to use for this) and an oauth token. To get the oauth token, you can use the [Twitch Chat OAuth Password Generator](https://twitchapps.com/tmi/). Once you have all that, you are ready to roll:
+In order to connect to Twitch chat, you need* a valid Twitch account (this can be your primary account, but you can also create another account that you want to use for this) and an oauth token. To get the oauth token, you can use the [Twitch Chat OAuth Password Generator](https://twitchapps.com/tmi/). Once you have all that, you are ready to roll:
 
 ```
 twirc_connect("irc.chat.twitch.tv", "6667", NICK, TOKEN);
 ```
 
 This will return 0 if the connection was established successfully, -1 on error.
+
+*) Actually, you don't need one. You can also [connect anonymously](https://github.com/domsson/libtwirc/wiki/Connecting#anonymous-connection), but you will be very limited in what you can do.
 
 ## Wait for and process events
 
