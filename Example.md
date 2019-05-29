@@ -22,7 +22,7 @@ twirc_state_t *s = twirc_init();
 
 ## Write event handlers
 
-To be notified of incoming IRC messages, you have to write at least one even handler function. It has to have the following signature: `void handler(twirc_state_t *s, twirc_event_t *evt);`. Here is a very simple event handler that will simply print the raw message from the server:
+To be notified of incoming IRC messages, you have to write at least one event handler function. It has to have the following signature: `void handler(twirc_state_t *s, twirc_event_t *evt);`. Here is a very simple event handler that will simply print the raw message from the server:
 
 ```
 void handle_all(twirc_state_t *s, twirc_event_t *evt)
