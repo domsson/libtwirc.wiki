@@ -47,7 +47,7 @@ Polling for events failed. The exact reason can be queried through `errno`.
 - **`TWIRC_ERR_EPOLL_SIG`**  
 Polling for events failed because it was interrupted by a signal.
 
-- **`TWIRC_ERR_CONN_CLOSED`**
+- **`TWIRC_ERR_CONN_CLOSED`**  
 The connection was closed by the Twitch server.
 
 - **`TWIRC_ERR_CONN_HANGUP`**  
