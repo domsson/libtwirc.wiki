@@ -14,7 +14,7 @@ It will return 0 if no error has occurred so far, otherwise the error code of th
 
 ## Error codes
 
-- **`TWIRC_ERR_OUT_OF_MEMORY`**  
+- **`TWIRC_ERR_NONE`**  
 No error occurred (that `libtwirc` knows of).
 
 - **`TWIRC_ERR_OUT_OF_MEMORY`**  
