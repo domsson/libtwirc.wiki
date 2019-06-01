@@ -15,6 +15,9 @@ It will return 0 if no error has occurred so far, otherwise the error code of th
 ## Error codes
 
 - **`TWIRC_ERR_OUT_OF_MEMORY`**  
+No error occurred (that `libtwirc` knows of).
+
+- **`TWIRC_ERR_OUT_OF_MEMORY`**  
 `libtwirc` couldn't allocate enough memory to operate properly.
 
 - **`TWIRC_ERR_SOCKET_CREATE`**  
@@ -39,7 +42,10 @@ The polling mechanism could not be set up. You can check `errno` for further det
 The polling mechanism could not be set up, because the socket could not be registered for input and output. You can check `errno` for further details.
 
 - **`TWIRC_ERR_EPOLL_WAIT`**  
-Polling for events failed. The exact reason can be queried through `errno`; most likely is that a signal has interrupted the polling.
+Polling for events failed. The exact reason can be queried through `errno`.
+
+- **`TWIRC_ERR_EPOLL_SIG`**  
+Polling for events failed because it was interrupted by a signal.
 
 - **`TWIRC_ERR_CONN_CLOSED`**
 The connection was closed by the Twitch server.
