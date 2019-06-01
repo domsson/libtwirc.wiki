@@ -10,7 +10,7 @@ If a message contains tags, these will be handed to your callback function as th
 
 ## Getting tags
 
-In your event handler, you can use the `twirc_get_tag_by_key()` function to extract a specified tag if that tag was present. If there was no tag with the specified key, it will return `NULL`. Example:
+In your event handler, you can use the `twirc_get_tag()` function to extract a specified tag if that tag was present. If there was no tag with the specified key, it will return `NULL`. Example:
 
 ````
 void handle_whisper(twirc_state_t *s, twirc_event_t *evt)
@@ -27,5 +27,11 @@ void handle_whisper(twirc_state_t *s, twirc_event_t *evt)
 The signature of the method is as follows:
 
 ````
-twirc_tag_t *twirc_get_tag_by_key(twirc_tag_t **tags, const char *key);
+twirc_tag_t *twirc_get_tag(twirc_tag_t **tags, const char *key);
+````
+
+Alternatively, as a short-cut, you can use `twirc_get_tag_value()`, which will give you the pointer to the requested tag's value directly, saving you a line of code. Again, if the specified tag does not exist, `NULL` will be returned. The signature is as follows:
+
+````
+char const *twirg_get_tag_value(twirc_tag_t **tags, const char *key);
 ````
