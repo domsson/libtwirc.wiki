@@ -4,15 +4,15 @@ Sometimes you want to associate some information with a twirc state, so that you
 
 ## `twirc_set_context()` 
 
-This functions allows you to store a pointer in the twirc state and retrieve it later. It's signature is as follows:
+This functions allows you to store a pointer in the twirc state and retrieve it later. Its signature is as follows:
 
 ```
-void  twirc_set_context(twirc_state_t *s, void *ctx);
+void twirc_set_context(twirc_state_t *s, void *ctx);
 ```
 
 ## `twirc_get_context()`
 
-This function allows you to retrieve the pointer that you stored in the state with `twirc_set_context()` earlier. Here is it's signature:
+This function allows you to retrieve the pointer that you stored in the state with `twirc_set_context()` earlier. Here is its signature:
 
 ```
 void *twirc_get_context(twirc_state_t *s);
