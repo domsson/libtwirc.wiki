@@ -7,7 +7,7 @@ An IRC message usually contains several parts: tags, prefix, command and paramet
 - An IRC message from/to Twitch may very well exceed 512 bytes (and often does)
 - The actual chat message is limited to 510 bytes (512 minus 2 for `\r\n`)
 
-Interestingly enough, the Twitch.tv website does not currently implement any client-side message length checks. This means you can type in and send chat messages that exceed the 510 character limit and the message will be displayed in full on your side - but will be truncated to 510 characters for everyone else.
+Interestingly enough, the Twitch.tv website ~~does not currently implement any client-side message length checks. This means you can type in and send chat messages that exceed the 510 character limit and the message will be displayed in full on your side - but will be truncated to 510 characters for everyone else.~~ seems to now limit the chat messages you can type into and send via the chat box to 500 (instead of 510) characters.
 
 ## User name and display name length limits
 
