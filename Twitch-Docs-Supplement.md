@@ -11,7 +11,7 @@ Interestingly enough, the Twitch.tv website ~~does not currently implement any c
 
 ## User name and display name length limits
 
-According to a [reddit post from 2015](https://www.reddit.com/r/Twitch/comments/32w5b2/username_requirements/) and [BarryCarlyon](https://discuss.dev.twitch.tv/t/max-length-for-user-names-and-display-names/21315), both the user names (nicks) and display names on Twitch can not exceed 25 characters.
+According to a [reddit post from 2015](https://www.reddit.com/r/Twitch/comments/32w5b2/username_requirements/) and a [forum post from BarryCarlyon in 2019](https://discuss.dev.twitch.tv/t/max-length-for-user-names-and-display-names/21315), both the user names (nicks) and display names on Twitch can not exceed 25 characters.
 
 ## Anonymous connection
 
