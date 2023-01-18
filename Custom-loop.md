@@ -26,7 +26,7 @@ A simple example of how this allows you more control over your program is by int
 
 ```
 int running = 1;
-while (twirc_tick(s, 1000) == 0 && running = 1)
+while (twirc_tick(s, 1000) == 0 && running == 1)
 {
     // Do all the things!
     // Some of these things might cause running to be set to 0.
